@@ -90,13 +90,13 @@ Additional subsystems handle concerns such as debug utilities, clipboard, broadc
 
 ## Exploring the Hierarchy
 
-The editor ships a built-in exploration tool that prints the full subsystem hierarchy as a searchable tree:
+The editor ships a built-in exploration tool that opens an interactive, searchable outline of the subsystem hierarchy in your browser:
 
 ```bash
 cargo run explore editor
 ```
 
-This command runs the `tools/editor-message-tree` crate and prints a structured outline of every message handler, its children, and its messages. It is the fastest way to navigate the structure of the editor when onboarding or looking for where a particular action is handled.
+This command opens the editor structure page on [graphite.rs](https://graphite.rs) in your default browser, displaying a structured outline of every message handler, its children, and its messages. It is the fastest way to navigate the structure of the editor when onboarding or looking for where a particular action is handled.
 
 ## Adding a New Message
 

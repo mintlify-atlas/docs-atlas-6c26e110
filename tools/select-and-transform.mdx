@@ -54,7 +54,7 @@ The control bar for the Select tool includes the following sections when one or 
 | **Transform Pivot** | Toggle the pivot gizmo and choose the reference point (top-left, center, bottom-right, etc.) for transformations |
 | **Align** | Align selected layers to their left, horizontal center, right, top, vertical center, or bottom edges |
 | **Flip** | Flip the selection horizontally or vertically |
-| **Boolean Operations** | Combine selected vector layers using Union, Subtract, Intersect, or Difference |
+| **Boolean Operations** | Combine selected vector layers using Union, Subtract Front, Subtract Back, Intersect, or Difference |
 
 <Tip>
 When two or more layers are selected, the **Align** buttons in the control bar let you snap them to a shared edge or center with a single click — no manual positioning required. The **Distribute Evenly** snapping option (enabled via the Snapping popover) can also space layers at equal intervals as you drag.
@@ -72,24 +72,22 @@ The Navigate tool lets you change your view of the canvas without altering any c
 
 - **Middle-mouse-button drag** pans the canvas from any active tool — you do not need to switch to the Navigate tool to pan.
 - **Space+drag** also pans from any tool.
-- While using the Navigate tool, **left-click-drag** pans the canvas.
 
 ### Zooming
 
 - **Scroll wheel** zooms in and out centered on the cursor position from any tool.
 - **Ctrl+scroll** also zooms.
-- With the Navigate tool active, **left-click-drag up/down** zooms in or out continuously. Hold **Shift** to snap to whole percentage increments.
+- With the Navigate tool active, **left-click-drag** zooms in or out continuously. Hold **Shift** to snap to whole-number percentage increments.
 - **Click** (without dragging) zooms in one increment centered on the click point. **Shift+click** zooms out.
-- The **Zoom In** (`+`) and **Zoom Out** (`-`) buttons on the right side of the control bar step through whole-number zoom increments.
-- The **Reset Tilt and Zoom to 100%** button resets both tilt and zoom simultaneously.
+- The **Zoom In** (`+`) and **Zoom Out** (`-`) buttons on the right side of the viewport control bar step through whole-number zoom increments.
+- The **Reset Tilt and Zoom to 100%** button (also on the right side of the viewport control bar) resets both tilt and zoom simultaneously.
 
 ### Tilting
 
 - With the Navigate tool active, **Alt+drag** tilts the canvas. Hold **Shift** while tilting to snap to 15° increments.
-- Use the **View > Tilt** menu to set a precise tilt angle, which also makes the **Viewport Tilt** readout visible in the control bar.
 
 <Tip>
-The Navigate tool's cursor changes to a zoom icon when you hover over the canvas. Releasing after a very short drag registers as a click-zoom rather than a continuous drag-zoom, so a quick tap is a fast way to zoom in on a specific point.
+The Navigate tool's cursor shows a zoom icon. A short drag that ends without moving the mouse registers as a click-zoom rather than a continuous drag-zoom, so a quick tap is a fast way to zoom in on a specific point.
 </Tip>
 
 ---

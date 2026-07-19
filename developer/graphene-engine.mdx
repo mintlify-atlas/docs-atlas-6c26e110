@@ -111,7 +111,7 @@ Graphene includes a WGPU-based GPU execution path for raster operations. Shader 
 The `wgpu-executor` crate manages the WGPU device and queue. Raster textures are represented as `Raster<GPU>` and can be converted back to CPU buffers (`Raster<CPU>`) for encoding to PNG/JPG output.
 
 <Note>
-GPU shader nodes require SPIRV compilation and are only available on native targets (not WebAssembly without WebGPU). The `#[node_macro::node(..., shader_node = ...)]` attribute instructs the macro to generate both a CPU fallback and a GPU shader variant.
+GPU shader nodes require SPIRV compilation and are only available on native targets (not WebAssembly without WebGPU). The `#[node_macro::node(..., shader_node(...))]` attribute instructs the macro to generate both a CPU fallback and a GPU shader variant.
 </Note>
 
 For information on writing your own nodes, see [Node Development](/developer/node-development). To use the Graphene engine from the command line, see [graphene-cli](/developer/graphene-cli).

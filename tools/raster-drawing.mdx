@@ -33,6 +33,9 @@ The Brush tool paints **pixel strokes** onto a raster layer. It is the only curr
 | **Diameter** | The brush tip width in pixels |
 | **Hardness** | Edge softness; 0 produces a feathered edge and 100 produces a sharp edge |
 | **Flow** | How much paint is applied per stroke pass; lower values build up color more slowly |
+| **Spacing** | Distance between successive paint dabs along the stroke path, as a percentage of the diameter |
+| **Draw Mode** | Switch between **Draw** (paint), **Erase** (remove pixels), and **Restore** (recover erased pixels) |
+| **Blend Mode** | Set the compositing blend mode for new strokes (Normal, Multiply, Screen, etc.) |
 
 <Warning>
 The Brush tool is a **prototype** with significant known limitations. Multiple bugs affect its behavior and there are notable performance issues, especially at larger brush sizes or on complex documents. It is suitable for simple sketches and doodles, but is not yet capable of production-quality digital painting. **The tool will be fully rewritten in a future release.** Do not rely on the current Brush tool for important work without saving frequently.

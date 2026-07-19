@@ -1,7 +1,7 @@
 ---
 title: "Parametric Animation and Motion Graphics in Graphite"
 sidebarTitle: "Animation"
-description: "Create real-time parametric animations in Graphite by connecting time-driven values to node parameters, using instancer nodes for looped and generative motion."
+description: "Create parametric animations in Graphite by connecting time-driven values to node parameters, using instancer nodes for looped and generative motion."
 ---
 
 Graphite supports parametric animation, introduced in Alpha 4 — instead of traditional keyframes, animation is driven by connecting a time value to node parameters and letting the procedural engine recompute the artwork for every frame. If your composition is already built procedurally, adding motion is often as simple as wiring a time-based node into an existing parameter. Change an instance count, a rotation, or a position by a formula involving time and the result becomes an animation.
@@ -26,9 +26,9 @@ The **Animation Time** node outputs the elapsed time, in seconds, since the begi
 
 From the source (`animation.rs`):
 
-```
+```rust
 /// Produces the time, in seconds on the timeline, since the beginning of animation playback.
-fn animation_time(rate: f64) -> f64
+fn animation_time(ctx: impl Ctx + ExtractAnimationTime, _primary: (), rate: Item<f64>) -> Item<f64>
 ```
 
 The `rate` parameter multiplies the raw elapsed seconds, giving you a simple way to control animation speed globally.

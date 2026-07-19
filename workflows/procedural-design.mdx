@@ -1,7 +1,7 @@
 ---
-title: "Procedural Design with Graphite's Node Graph"
+title: "Procedural Design Using Graphite's Node Graph System"
 sidebarTitle: "Procedural Design"
-description: "Build parameterized, generative artwork in Graphite by chaining nodes in the graph — change a single value and watch the whole composition update instantly."
+description: "Build parameterized, generative artwork in Graphite by chaining nodes — change one value and watch the whole composition update instantly."
 ---
 
 Procedural design in Graphite means describing *how* artwork is generated rather than placing every element by hand. Instead of manually copying a shape twenty times around a circle, you tell the computer *how many* copies to make and *at what radius* — and it does the work. Change a single parameter and the entire composition updates automatically, instantly. This approach scales from simple repetition patterns all the way to complex generative systems driven by math, randomness, and time.
@@ -12,9 +12,9 @@ Every action you take with Graphite's tools creates or modifies nodes behind the
 
 The node graph is a flowchart where data travels from left to right. Each node is a box that takes inputs on its left side, performs an operation, and emits outputs on its right side. By adding more nodes and connecting them, you build a *pipeline* — a procedure the engine executes to generate your artwork. Because nothing is baked into pixels, any node's parameters can be changed at any time.
 
-## Example: Circular Repeat (Repeat Radial)
+## Example: Repeat Radial
 
-The **Repeat Radial** node (also shown in the editor as "Circular Repeat") distributes copies of a shape evenly around a center point. Here is how to build a circular pattern from scratch:
+The **Repeat Radial** node distributes copies of a shape evenly around a center point. Here is how to build a circular pattern from scratch:
 
 <Steps>
   <Step title="Draw a shape">

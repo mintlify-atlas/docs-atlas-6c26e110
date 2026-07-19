@@ -17,15 +17,15 @@ Graphite ships with a library of built-in nodes covering vector geometry creatio
   |---|---|---|
   | **Circle** | Generates a circle shape with a chosen radius. | `radius` (px) |
   | **Ellipse** | Generates an ellipse shape (an oval or stretched circle) with chosen X and Y radii. | `radius_x`, `radius_y` (px) |
-  | **Rectangle** | Generates a rectangle with chosen width and height. Optionally applies per-corner rounding. | `width`, `height` (px), `corner_radius` |
+  | **Rectangle** | Generates a rectangle with chosen width and height. Optionally applies per-corner rounding. | `width`, `height` (px), `corner_radius`, `clamped` |
   | **Regular Polygon** | Generates a regular polygon with N sides (triangle, hexagon, n-gon, etc.) and a chosen radius. | `sides`, `radius` (px) |
   | **Star** | Generates an N-pointed star with separate inner and outer radii. | `sides`, `radius_1`, `radius_2` (px) |
   | **Arc** | Generates an arc forming a portion of a circle. The arc may be open, closed, or a pie slice. | `radius`, `start_angle`, `sweep_angle`, `arc_type` |
-  | **Spiral** | Generates a spiral that winds from an inner to an outer radius. | `spiral_type`, `turns`, `inner_radius`, `outer_radius` |
+  | **Spiral** | Generates a spiral that winds from an inner to an outer radius. | `spiral_type`, `turns`, `start_angle`, `inner_radius`, `outer_radius` |
   | **Arrow** | Generates an arrow shape from the origin toward a target coordinate. | `arrow_to`, `shaft_width`, `head_width`, `head_length` |
   | **Line** | Generates a straight line segment from the origin to a target coordinate. | `line_to` |
   | **Grid** | Generates a rectangular or isometric grid of points connected by line segments. | `grid_type`, `spacing`, `columns`, `rows` |
-  | **QR Code** | Generates a QR code as vector geometry from the input text. | `text`, `size`, `error_correction` |
+  | **QR Code** | Generates a QR code as vector geometry from the input text. | `text`, `size`, `error_correction`, `individual_squares` |
   | **Box Corners** | Builds a set of four corner values (e.g., for rectangle corner radii) from one to four values. | `values` |
 </Accordion>
 
@@ -35,7 +35,7 @@ Graphite ships with a library of built-in nodes covering vector geometry creatio
   | Node | Description | Key Parameters |
   |---|---|---|
   | **Fill** | Applies a fill style to vector content, painting the interior of the geometry. Supports solid colors, gradients, and raster images as fill sources. | `content`, `fill` |
-  | **Stroke** | Applies a stroke style (outline) to vector content. Controls weight, alignment, cap shape, join shape, miter limit, paint order, and dash pattern. | `content`, `paint`, `weight`, `align`, `cap`, `join`, `dash_pattern` |
+  | **Stroke** | Applies a stroke style (outline) to vector content. Controls weight, alignment, cap shape, join shape, miter limit, paint order, and dash pattern. | `content`, `paint`, `weight`, `align`, `cap`, `join`, `miter_limit`, `dash_pattern` |
   | **Dash Pattern** | Builds a stroke dash pattern from a list of alternating dash and gap lengths. | `lengths` |
   | **Assign Colors** | Uniquely sets the fill and/or stroke of every vector element to individual colors sampled across a gradient, with optional randomization. | `content`, `fill`, `stroke`, `gradient`, `randomize`, `repeat_every` |
 </Accordion>
@@ -86,12 +86,13 @@ Graphite ships with a library of built-in nodes covering vector geometry creatio
   | **Combine Paths** | Combines every vector path across the input into a single compound path. | `content` |
   | **Points to Polyline** | Creates a polyline from the anchor points in a vector, connecting them in sequence. | `points`, `closed` |
   | **Map Points** | Applies a per-point mapping node to each anchor point's position in the vector geometry. | `content`, `mapped` |
-  | **Copy to Points** | Places copies of the content artwork at each anchor point in a `points` vector, with optional random scale and rotation. | `points`, `content`, `random_scale_min/max`, `random_rotation` |
+  | **Copy to Points** | Places copies of the content artwork at each anchor point in a `points` vector, with optional random scale and rotation. | `points`, `content`, `random_scale_min`, `random_scale_max`, `random_rotation` |
   | **Pack Strips** | Packs a list of shapes into rows or columns using the Best-Fit Decreasing Height algorithm. | `elements`, `separation`, `strip_max_length`, `strip_direction` |
   | **Voronoi Cells** | Builds a Voronoi diagram from anchor points, tessellating the plane into nearest-neighbor cells. | `source`, `connect_cells` |
   | **Triangulate** | Builds a Delaunay triangulation connecting anchor points into a mesh of triangles. | `source`, `connect_cells` |
   | **As Vector** | Type-asserts a value as vector data (useful for disambiguation in complex graphs). | `value` |
   | **Flatten Vector** | Converts a `Graphic[]` to `Vector[]` by deeply flattening any vector content. | `content` |
+  | **Bake Transform** | Bakes the transform attribute directly into the underlying geometry values, then removes the attribute. | `content` |
 </Accordion>
 
 <Accordion title="Transform Nodes">
@@ -108,7 +109,6 @@ Graphite ships with a library of built-in nodes covering vector geometry creatio
   | **Decompose Rotation** | Extracts the rotation component of a transform in degrees. | `transform` |
   | **Decompose Scale** | Extracts the scale component of a transform as a vec2, either as magnitude or pure scale. | `transform`, `scale_type` |
   | **Decompose Skew** | Extracts the skew angle (in degrees) from a transform. | `transform` |
-  | **Bake Transform** | Bakes the transform attribute directly into the underlying geometry values, then removes the attribute. | `content` |
   | **Mirror** | Creates a mirrored copy of content across an axis, optionally keeping the original alongside the copy. | `content`, `relative_to_bounds`, `offset`, `angle`, `keep_original` |
 </Accordion>
 
@@ -118,10 +118,10 @@ Graphite ships with a library of built-in nodes covering vector geometry creatio
   | Node | Description | Key Parameters |
   |---|---|---|
   | **Repeat** | Evaluates the content node a fixed number of times, passing the loop index via context. Useful for building counted sequences. | `content`, `count`, `reverse` |
-  | **Repeat Array** (Grid Repeat) | Arranges copies of content in a linear array, distributing them along a direction vector with optional rotation between copies. | `content`, `direction`, `angle`, `count` |
-  | **Repeat Radial** (Circular Repeat) | Arranges copies of content radially around a center point at a given radius, equally spaced in angle. | `content`, `start_angle`, `radius`, `count` |
+  | **Repeat Array** | Arranges copies of content in a linear array, distributing them along a direction vector with optional rotation between copies. | `content`, `direction`, `angle`, `count` |
+  | **Repeat Radial** | Arranges copies of content radially around a center point at a given radius, equally spaced in angle. | `content`, `start_angle`, `radius`, `count` |
   | **Repeat on Points** | Places copies of content at each anchor point in a `points` vector, passing the point position via context. | `points`, `content`, `reverse` |
-  | **Copy to Points** | Places copies of artwork at each anchor point with optional per-copy randomized scale and rotation. | `points`, `content`, `random_scale_min/max`, `random_rotation` |
+  | **Copy to Points** | Places copies of artwork at each anchor point with optional per-copy randomized scale and rotation. | `points`, `content`, `random_scale_min`, `random_scale_max`, `random_rotation` |
 </Accordion>
 
 <Accordion title="Raster / Image Nodes">
@@ -190,18 +190,14 @@ Graphite ships with a library of built-in nodes covering vector geometry creatio
   | **Exponent** | Computes `base ^ power`. | `base`, `power` |
   | **Root** | Computes the nth root of a number (square root, cube root, etc.). | `radicand`, `degree` |
   | **Logarithm** | Computes the logarithm of a value in a specified base. Use base `e` for the natural logarithm. | `value`, `base` |
-  | **Sum** | Adds all numbers in a list, producing their total. | `values` |
-  | **Average** | Averages all numbers in a list. An empty list gives 0. | `values` |
-  | **Minimum** (list) | Returns the smallest number in a list. | `values` |
-  | **Maximum** (list) | Returns the largest number in a list. | `values` |
 </Accordion>
 
 <Accordion title="Math: Numeric Nodes">
-  Numeric utility nodes for common operations on individual numbers.
+  Numeric utility nodes for common operations on individual numbers, plus list-aggregation functions.
 
   | Node | Description | Key Parameters |
   |---|---|---|
-  | **Remap** | Linearly maps a value from one range to another. Supports reversed ranges. | `value`, `input_min/max`, `output_min/max`, `clamped` |
+  | **Remap** | Linearly maps a value from one range to another. Supports reversed ranges. | `value`, `input_min`, `input_max`, `output_min`, `output_max`, `clamped` |
   | **Random** | Produces a random number within a range, determined by a seed. | `seed`, `min`, `max` |
   | **Round** | Rounds a number to the nearest whole number (halfway values round away from zero). | `value` |
   | **Floor** | Rounds a number down to the nearest whole number. | `value` |
@@ -212,6 +208,10 @@ Graphite ships with a library of built-in nodes covering vector geometry creatio
   | **Clamp** | Restricts a number to a range. | `value`, `min`, `max` |
   | **Greatest Common Divisor** | Computes the GCD of two integers. | `value`, `other_value` |
   | **Least Common Multiple** | Computes the LCM of two integers. | `value`, `other_value` |
+  | **Sum** | Adds all numbers in a list, producing their total. | `values` |
+  | **Average** | Averages all numbers in a list. An empty list gives 0. | `values` |
+  | **Minimum** | Returns the smallest number in a list. An empty list gives 0. | `values` |
+  | **Maximum** | Returns the largest number in a list. An empty list gives 0. | `values` |
 </Accordion>
 
 <Accordion title="Math: Trigonometry Nodes">
@@ -274,8 +274,9 @@ Graphite ships with a library of built-in nodes covering vector geometry creatio
 
   | Node | Description | Key Parameters |
   |---|---|---|
-  | **Text** | Renders a string as vector paths using the chosen font and typesetting configuration. Supports font size, line height, letter spacing, alignment, and optional bounding box. | `text`, `font_size`, `line_height_ratio`, `letter_spacing`, `align`, `max_width`, `max_height` |
-  | **String to Path** | Converts a string into vector path geometry using a chosen font. | `text`, `font` |
+  | **Text** | Produces a styled text string carrying all typographic attributes. Connect it to **Text to Vector** to render as vector geometry. | `text`, `font`, `size`, `line_height`, `letter_spacing`, `align`, `max_width`, `max_height` |
+  | **Text to Vector** | Converts a styled text string into a vector compound path. | `string` |
+  | **Text to Vector Glyphs** | Splits a styled text string into a separate vector item for each glyph (letterform). | `string` |
 
   **String Operations**
 
@@ -296,7 +297,7 @@ Graphite ships with a library of built-in nodes covering vector geometry creatio
   | **String Length** | Counts the number of characters (grapheme clusters) in the string. | `string` |
   | **String Split** | Splits a string into a list of substrings based on a delimiter. | `string`, `delimiter` |
   | **String Join** | Joins a list of strings with a separator. The inverse of **String Split**. | `strings`, `separator` |
-  | **String Escape / Unescape** | Converts between literal escape sequences (`\n`, `\t`, etc.) and their actual control characters. | `string`, `unescape` |
+  | **String Escape** | Converts between literal escape sequences (`\n`, `\t`, etc.) and their actual control characters. | `string`, `unescape` |
   | **Format Number** | Formats a number as a string with control over decimal places, separators, and thousands grouping. | `number`, `decimal_places`, `decimal_separator`, `use_thousands_separator` |
   | **String to Number** | Parses a string into a number, with a fallback value for invalid input. | `string`, `fallback` |
   | **Map String** | Iterates a list of strings, evaluating a mapped operation for each one. | `strings`, `mapped` |

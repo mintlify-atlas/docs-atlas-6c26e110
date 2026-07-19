@@ -37,7 +37,7 @@ When you need to find exactly which commit introduced a regression, use the buil
 cargo run explore bisect
 ```
 
-This interactive tool binary-searches through recent commits on `master`. At each step it opens the build link for the candidate commit in your browser and asks whether the issue is present or absent. It then narrows the range and repeats until the culprit commit is identified, typically in around 7–10 steps for a range of a few hundred commits.
+This command opens the interactive bisect tool in your browser. The tool binary-searches through recent commits on `master`: you specify a starting date or commit hash, then for each candidate commit it provides a link to that commit's hosted build. After testing the build you mark the issue as present or absent, and the tool narrows the range and repeats until the culprit commit is identified — typically in around 7–10 steps for a range of a few hundred commits.
 
 The bisect tool supports two search modes:
 

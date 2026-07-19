@@ -10,7 +10,7 @@ The node graph is the procedural engine beneath every Graphite document. Rather 
 
 A node is a self-contained processing unit. Each node has one or more **input connectors** on its left side (accepting typed data), performs a defined operation, and produces a result through the **output connector** on its right side. Data flows left to right through the chain.
 
-Nodes can encode simple operations — like **Fill** (paints a shape with a color) or **Transform** (moves, rotates, or scales content) — or complex ones like **Circular Repeat**, which distributes copies of geometry around a circle by a configurable radius, angle offset, and instance count. The key insight is that the operation is stored as a recipe, not as a baked result, so changing any parameter at any time reruns the recipe automatically.
+Nodes can encode simple operations — like **Fill** (paints a shape with a color) or **Transform** (moves, rotates, or scales content) — or complex ones like **Repeat Radial**, which distributes copies of geometry around a circle at a configurable radius, start angle, and instance count. The key insight is that the operation is stored as a recipe, not as a baked result, so changing any parameter at any time reruns the recipe automatically.
 
 Every parameter you see in the Properties panel corresponds directly to an input on the node. Parameters can be given a fixed value or **exposed** as graph-level connectors that receive data from another node's output.
 

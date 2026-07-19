@@ -15,7 +15,7 @@ The `node-macro` crate (at `node-graph/node-macro/`) provides the `#[node_macro:
 - Extracts doc comments from parameters to produce UI tooltip text
 - Supports `#[implementations(...)]` to define generic type specializations
 - Supports `#[default(...)]` to set default values for parameters
-- Optionally generates a GPU shader variant via `shader_node = ...`
+- Optionally generates a GPU shader variant via `shader_node(...)`
 
 The `lib.rs` of `node-macro` also exposes `#[derive(ChoiceType)]` for defining enum-based dropdown/radio widgets and `#[derive(BufferStruct)]` for GPU-compatible shader structs.
 
@@ -134,7 +134,7 @@ Double-clicking a subgraph node in the Graphite node graph reveals its interior 
 
 ## GPU Shader Nodes
 
-Raster nodes that benefit from GPU acceleration can provide a shader implementation in addition to their CPU fallback. Shader nodes are written in Rust using `spirv-std` and compiled to SPIRV. The `#[node_macro::node(..., shader_node = ShaderNodeType::...)]` attribute instructs the macro to generate both variants.
+Raster nodes that benefit from GPU acceleration can provide a shader implementation in addition to their CPU fallback. Shader nodes are written in Rust using `spirv-std` and compiled to SPIRV. The `#[node_macro::node(..., shader_node(...))]` attribute instructs the macro to generate both variants.
 
 <Note>
 GPU shader nodes require the `spirv-std` crate and are compiled separately using `cargo-gpu`. They are only available on native targets with WGPU support. When running in WebAssembly, the CPU fallback path is used unless the browser supports WebGPU. See `node-graph/nodes/raster/shaders/` for existing shader node examples.

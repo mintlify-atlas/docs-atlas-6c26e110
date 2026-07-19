@@ -1,7 +1,7 @@
 ---
 title: "Vector Drawing Tools: Pen, Path, Shape, Text, and More"
 sidebarTitle: "Vector Drawing"
-description: "Master Graphite's vector drawing tools: Pen for organic paths, Path for editing anchor points, Shape for primitives, Text for typography, and Fill/Gradient for color."
+description: "Master Graphite's vector tools: Pen for Bézier paths, Path for editing anchors, Shape for primitives, Text for typography, and Fill/Gradient for color."
 ---
 
 The **blue-icon Vector tools** let you draw and edit all kinds of scalable vector content — shapes, paths, text, and color fills. Because vector content is described mathematically rather than as a grid of pixels, it stays crisp at any zoom level and any export resolution. Every tool in this group adds shapes or paths to the layer stack and integrates with the node graph that underlies each layer.
@@ -41,7 +41,7 @@ For **Polygon** and **Star** shapes, the control bar exposes a **Sides** (vertic
 
 - **Fill** and **Stroke** color pickers — set the fill and stroke colors directly. The Shape tool respects the working colors by default but you can override them per-tool.
 - **Stroke weight** and additional stroke options (cap, join, dash pattern) are accessible via the stroke overflow popover.
-- **Shape type** dropdown — switch between Rectangle, Ellipse, Polygon, Star, and the other shape modes.
+- **Shape type** dropdown — switch between Polygon, Star, Circle, Arc, Spiral, Grid, and Arrow. (Rectangle, Ellipse, and Line are accessed via their own keyboard shortcuts and hide this dropdown while active.)
 - **Sides** input — available for Polygon and Star shapes; sets the vertex count.
 
 ---
@@ -114,16 +114,21 @@ The Path tool edits the **anchor points and control handles** of an existing vec
 
 ### Inserting and deleting points
 
-- **Ctrl+click** on a path segment to insert a new anchor point at that location.
+- **Click** on a path segment (in Point Editing mode) to insert a new anchor point at that location.
 - Select one or more anchor points and press **Backspace** or **Delete** to dissolve them (the segments are joined). Hold **Ctrl** to delete without dissolving, or **Shift** to cut the path at the selected anchor.
 
 ### Segment editing
 
-The control bar's **Segment Editing Mode** toggle lets you select and manipulate entire segments rather than individual points. In this mode:
+In the default **Point Editing Mode**, hovering over a segment between two anchor points allows you to:
+- **Click** a segment to insert a new anchor point at that location.
+- **Drag** a segment to bend (mold) it.
+- **Alt+click** a segment to delete it.
+
+The control bar's **Segment Editing Mode** toggle switches to selecting and manipulating whole segments. In this mode:
 
 - **Click** a segment to select it.
-- **Ctrl+drag** (or just drag in segment mode) to bend the segment by molding it.
-- **Alt+click** a segment to delete it.
+- **Ctrl+click** a segment to insert a new anchor point at that location.
+- **Ctrl+drag** a segment to bend (mold) it.
 
 ### Control bar options
 
