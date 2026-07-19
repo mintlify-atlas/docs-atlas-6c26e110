@@ -1,0 +1,78 @@
+---
+title: "Raster Drawing Tools: Brush and Upcoming Pixel Tools"
+sidebarTitle: "Raster Drawing"
+description: "The Graphite Brush tool lets you paint pixel-based strokes. Understand its current limitations and what raster capabilities are coming in future releases."
+---
+
+The **orange-icon Raster tools** in the tool shelf handle pixel-based editing. At this stage in Graphite's development, the vast majority of these tool icons are **placeholders** for future capabilities. Only the Brush tool provides any active functionality, and even that is considered a prototype. This page documents what currently works, what is known not to work, and what is on the roadmap.
+
+---
+
+## Brush Tool
+
+**Keyboard shortcut: `B`**
+
+The Brush tool paints **pixel strokes** onto a raster layer. It is the only currently functional raster tool in Graphite.
+
+### Painting strokes
+
+- **Click-drag** across the canvas to paint a stroke. The stroke is laid down continuously as you move the cursor.
+- Release the mouse button to end the stroke.
+- Right-click or press **Escape** to cancel an in-progress stroke.
+
+### Adjusting brush size
+
+- Press `[` to shrink the brush diameter and `]` to grow it in increments.
+- The **Diameter** number input in the control bar lets you set a precise brush size.
+
+### Control bar options
+
+| Control | Description |
+|---------|-------------|
+| **Color** | The paint color for new strokes; defaults to the current primary working color |
+| **Diameter** | The brush tip width in pixels |
+| **Hardness** | Edge softness; 0 produces a feathered edge and 100 produces a sharp edge |
+| **Flow** | How much paint is applied per stroke pass; lower values build up color more slowly |
+
+<Warning>
+The Brush tool is a **prototype** with significant known limitations. Multiple bugs affect its behavior and there are notable performance issues, especially at larger brush sizes or on complex documents. It is suitable for simple sketches and doodles, but is not yet capable of production-quality digital painting. **The tool will be fully rewritten in a future release.** Do not rely on the current Brush tool for important work without saving frequently.
+</Warning>
+
+---
+
+## Upcoming Raster Tools
+
+The remaining orange tool icons visible in the tool shelf are **placeholders** that do not yet perform any action when activated. They mark the positions of pixel-editing tools that are planned for future development.
+
+<Note>
+Graphite is alpha software and raster editing is identified as a primary focus of future growth. The current raster tool set will expand significantly over time. Follow the [roadmap](https://graphite.rs/features#roadmap) on the Graphite website to track progress on planned pixel tools.
+</Note>
+
+Planned tools that will occupy these placeholder slots include an improved brush engine, and other standard pixel manipulation tools common to raster editors. The exact tool lineup and their names will be confirmed as development progresses.
+
+---
+
+## Working with Raster Layers
+
+Even with the limited raster tool set, Graphite can already incorporate raster content into your projects in several ways.
+
+### Importing images
+
+Use **File > Import** (or **Ctrl+I**) to bring an external raster image (such as a PNG or JPEG) into the current document. The imported image is placed as a raster layer in the layer stack at the top of the current hierarchy.
+
+### Raster layers in the layer stack
+
+Raster layers appear alongside vector layers in the **Layers panel**. You can reorder, hide, lock, rename, and group them just like any other layer. The Select tool can move and transform raster layers using the same bounding-box cage used for vector content.
+
+### Node graph processing
+
+Like all content in Graphite, raster layers are processed by the **node graph compositor**. When you select a raster layer and open the node graph (**Ctrl+Space**), you can see the nodes that make up the layer — typically an image source node feeding into color-adjustment or transform nodes. You can insert additional nodes (such as color correction filters, blur effects, or blending modes) between the source and the output to apply non-destructive effects to the raster content.
+
+This means that even though the direct pixel-painting toolset is limited, you can still perform a meaningful amount of raster work through the node graph, including:
+
+- Adjusting brightness, contrast, hue, and saturation
+- Applying blur or sharpening effects
+- Compositing multiple raster images together with blend modes
+- Cropping or transforming images non-destructively
+
+For more on working with nodes and the compositor, see the [Node Graph overview](/node-graph/overview).

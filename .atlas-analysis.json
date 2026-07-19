@@ -1,0 +1,114 @@
+{
+  "projectType": "saas",
+  "projectName": "Graphite",
+  "projectDescription": "A free, open source 2D content creation application combining layer-based and node-based procedural editing for vector graphics, raster imagery, and real-time motion graphics.",
+  "theme": "willow",
+  "primaryColor": "#443c3c",
+  "lightColor": "#d0aa86",
+  "darkColor": "#96bede",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "User Guide",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "features-and-limitations"
+            ]
+          },
+          {
+            "group": "Interface",
+            "pages": [
+              "interface/overview",
+              "interface/menu-bar",
+              "interface/document-panel",
+              "interface/layers-panel",
+              "interface/properties-panel"
+            ]
+          },
+          {
+            "group": "Tools",
+            "pages": [
+              "tools/overview",
+              "tools/select-and-transform",
+              "tools/vector-drawing",
+              "tools/raster-drawing"
+            ]
+          },
+          {
+            "group": "Node Graph",
+            "pages": [
+              "node-graph/overview",
+              "node-graph/working-with-nodes",
+              "node-graph/node-reference"
+            ]
+          },
+          {
+            "group": "Workflows",
+            "pages": [
+              "workflows/vector-illustration",
+              "workflows/procedural-design",
+              "workflows/raster-compositing",
+              "workflows/animation"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Developer Guide",
+        "groups": [
+          {
+            "group": "Contributing",
+            "pages": [
+              "developer/overview",
+              "developer/project-setup",
+              "developer/submitting-contributions",
+              "developer/code-quality"
+            ]
+          },
+          {
+            "group": "Architecture",
+            "pages": [
+              "developer/editor-architecture",
+              "developer/graphene-engine",
+              "developer/frontend-backend"
+            ]
+          },
+          {
+            "group": "Advanced Topics",
+            "pages": [
+              "developer/graphene-cli",
+              "developer/debugging",
+              "developer/node-development"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Hybrid layer-based and node-based editing workflow",
+    "Procedural, nondestructive graphics pipeline powered by the Graphene engine",
+    "Vector illustration with Pen, Path, Shape, and Spline tools",
+    "Raster compositing and image manipulation via node graph",
+    "Real-time parametric animation and motion graphics",
+    "GPU-accelerated rendering with WGPU/WebGPU",
+    "Runs in the browser (WebAssembly) and as a native desktop app",
+    "Exports to PNG, JPG, SVG, and animated GIF via graphene-cli or the editor",
+    "Infinite canvas with artboard support",
+    "Fully open source under Apache-2.0"
+  ],
+  "publicApiSurface": [
+    "graphene-cli compile <document.graphite>",
+    "graphene-cli export <document.graphite> -o <output> [--scale] [--width] [--height] [--fps] [--transparent]",
+    "graphite-editor (Rust crate) — message-based editor backend API",
+    "graph-craft — NodeNetwork, NodeId, DocumentNode, ProtoNetwork types",
+    "interpreted-executor — DynamicExecutor for running node graphs",
+    "node-macro — #[node_macro::node_fn] proc-macro for defining custom nodes",
+    "Select Tool, Navigate Tool, Artboard Tool, Pen Tool, Path Tool, Shape Tool, Spline Tool, Freehand Tool, Brush Tool, Fill Tool, Gradient Tool, Eyedropper Tool, Text Tool",
+    "File formats: .graphite (native), .svg, .png, .jpg, .gif (export)"
+  ]
+}

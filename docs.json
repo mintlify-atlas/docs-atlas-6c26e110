@@ -1,72 +1,105 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Graphite",
+  "theme": "willow",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#443c3c",
+    "light": "#d0aa86",
+    "dark": "#96bede"
   },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
+  "favicon": "https://media.brand.dev/6430cdd2-065a-48bf-a0ab-d0aabe754e6a.svg",
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
     "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "type": "github",
+      "href": "https://github.com/GraphiteEditor/Graphite"
     }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/GraphiteEditor/Graphite"
     }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "User Guide",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "features-and-limitations"
+            ]
+          },
+          {
+            "group": "Interface",
+            "pages": [
+              "interface/overview",
+              "interface/menu-bar",
+              "interface/document-panel",
+              "interface/layers-panel",
+              "interface/properties-panel"
+            ]
+          },
+          {
+            "group": "Tools",
+            "pages": [
+              "tools/overview",
+              "tools/select-and-transform",
+              "tools/vector-drawing",
+              "tools/raster-drawing"
+            ]
+          },
+          {
+            "group": "Node Graph",
+            "pages": [
+              "node-graph/overview",
+              "node-graph/working-with-nodes",
+              "node-graph/node-reference"
+            ]
+          },
+          {
+            "group": "Workflows",
+            "pages": [
+              "workflows/vector-illustration",
+              "workflows/procedural-design",
+              "workflows/raster-compositing",
+              "workflows/animation"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Developer Guide",
+        "groups": [
+          {
+            "group": "Contributing",
+            "pages": [
+              "developer/overview",
+              "developer/project-setup",
+              "developer/submitting-contributions",
+              "developer/code-quality"
+            ]
+          },
+          {
+            "group": "Architecture",
+            "pages": [
+              "developer/editor-architecture",
+              "developer/graphene-engine",
+              "developer/frontend-backend"
+            ]
+          },
+          {
+            "group": "Advanced Topics",
+            "pages": [
+              "developer/graphene-cli",
+              "developer/debugging",
+              "developer/node-development"
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

@@ -1,47 +1,66 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get Started with Graphite in Your Browser"
+sidebarTitle: "Quickstart"
+description: "Open Graphite in your browser and create your first vector illustration in five steps — no installation required."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+Graphite runs entirely in your browser as a WebAssembly application at **[editor.graphite.art](https://editor.graphite.art)** — no download, no account, and no installation required. You can jump straight into creating vector artwork right now. If you prefer a native experience, a desktop app is also in development and approaching its first release candidates, but the web version is the fastest way to get started today.
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
+<Tip>
+  The fastest way to orient yourself is to open one of the built-in demo artworks from the welcome screen. They showcase what Graphite can produce and let you explore a real node graph right away.
+</Tip>
 
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+## Create your first vector illustration
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
-
-    ```bash
-    npm install your-package
-    ```
+  <Step title="Open the editor">
+    Navigate to [https://editor.graphite.art](https://editor.graphite.art) in a modern browser (Chrome or a Chromium-based browser is recommended for best compatibility). The welcome screen will appear with options to start a new document or open demo artwork.
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
 
-    ```bash
-    your-cli init
-    ```
+  <Step title="Create a new document or open a demo">
+    To start from scratch, choose **File → New** from the menu bar (or press the **New Document** button on the welcome screen). To explore an existing composition first, pick any of the demo artworks listed on the welcome screen — they open as full, editable documents complete with their node graphs intact.
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
 
-    ```bash
-    your-cli start
-    ```
+  <Step title="Draw a shape with the Rectangle or Ellipse tool">
+    Select the **Rectangle tool** (keyboard shortcut <kbd>M</kbd>) or the **Ellipse tool** (<kbd>E</kbd>) from the tool shelf on the left side of the editor. Click and drag on the canvas to draw your shape. Hold <kbd>Shift</kbd> while dragging to constrain the shape to a perfect square or circle. Once drawn, the shape appears as a new layer in the Layers panel on the right.
+
+    For a more organic shape, switch to the **Pen tool** (<kbd>P</kbd>) and click to place anchor points, forming a custom path.
+  </Step>
+
+  <Step title="Apply a fill color">
+    With your shape selected using the **Select tool** (<kbd>V</kbd> or <kbd>S</kbd>), look at the **tool controls bar** running below the menu bar at the top of the editor. You will find fill and stroke color swatches there. Click the fill swatch to open the color picker and choose a color for your shape.
+
+    Alternatively, select the **Fill tool** (<kbd>F</kbd>) from the tool shelf and click directly on the shape in the canvas to apply or change its fill color. You can choose between a solid color, a linear gradient, or a radial gradient.
+  </Step>
+
+  <Step title="Open the node graph to see the procedural pipeline">
+    Press <kbd>Ctrl</kbd><kbd>Space</kbd> to toggle the **node graph** panel open. You will see the nodes that make up your shape — typically a **Path** or **Shape** node feeding into a **Fill** node, which then connects to the layer output. This is the procedural description of everything you have drawn so far.
+
+    Try clicking any node to see its parameters in the Properties panel on the right. Changes you make here update the artwork on the canvas instantly. Press <kbd>Ctrl</kbd><kbd>Space</kbd> again to return to the full canvas view.
+  </Step>
+
+  <Step title="Export your artwork">
+    When you are ready to save your work, choose **File → Export** from the menu bar. Graphite can export your document as a **PNG**, **JPEG**, or **SVG** file. Set your desired resolution (for PNG/JPEG) or leave it as a scalable SVG, then click **Export** to download the file to your computer.
+
+    To save the Graphite document itself for future editing, use **File → Save** (or <kbd>Ctrl</kbd><kbd>S</kbd>) to download a `.graphite` file you can reopen later.
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## What to explore next
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+Now that you have created your first artwork, here are the best places to deepen your knowledge of Graphite:
+
+<CardGroup cols={2}>
+  <Card title="Interface Overview" icon="window" href="/interface/overview">
+    A detailed guide to every panel, toolbar, and UI region in the editor.
+  </Card>
+  <Card title="Tools" icon="paintbrush" href="/tools/overview">
+    Explore the full set of drawing, selection, and editing tools available.
+  </Card>
+  <Card title="Node Graph" icon="diagram-project" href="/node-graph/overview">
+    Go deeper into the procedural engine powering every document in Graphite.
+  </Card>
+  <Card title="Vector Illustration Workflow" icon="pen-nib" href="/workflows/vector-illustration">
+    A step-by-step walkthrough of a complete vector illustration project.
+  </Card>
+</CardGroup>
